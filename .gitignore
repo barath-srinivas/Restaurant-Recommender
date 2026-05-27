@@ -1,0 +1,13 @@
+data/
+.env
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store

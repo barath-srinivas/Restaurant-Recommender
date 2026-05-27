@@ -1,0 +1,8 @@
+{
+  "location": "BTM",
+  "budget": "medium",
+  "cuisine": "Italian",
+  "min_rating": 3.5,
+  "additional_preferences": "family-friendly, good ambiance",
+  "top_k": 5
+}

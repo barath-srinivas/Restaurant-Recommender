@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zomato AI - Loading &amp; Empty States</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2f3130",
+                        "on-secondary-fixed": "#07006c",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#8dfa96",
+                        "error": "#ba1a1a",
+                        "tertiary": "#006b25",
+                        "on-tertiary-fixed-variant": "#00531b",
+                        "secondary": "#4648d4",
+                        "surface-container": "#efeeec",
+                        "primary-fixed": "#ffdad9",
+                        "surface-dim": "#dadad8",
+                        "primary-fixed-dim": "#ffb3b2",
+                        "tertiary-container": "#078732",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "background": "#faf9f7",
+                        "inverse-on-surface": "#f1f1ef",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-tertiary-fixed": "#002106",
+                        "on-primary-fixed-variant": "#92001f",
+                        "on-primary-fixed": "#410008",
+                        "secondary-fixed-dim": "#c0c1ff",
+                        "tertiary-fixed-dim": "#71dd7c",
+                        "on-background": "#1a1c1b",
+                        "on-surface-variant": "#5b403f",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e3e2e0",
+                        "outline": "#8f6f6f",
+                        "surface": "#faf9f7",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#bb152f",
+                        "surface-container-high": "#e9e8e6",
+                        "surface-bright": "#faf9f7",
+                        "surface-variant": "#e3e2e0",
+                        "secondary-container": "#6063ee",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f4f3f1",
+                        "on-tertiary-container": "#f7fff2",
+                        "primary": "#b7112d",
+                        "outline-variant": "#e3bebc",
+                        "inverse-primary": "#ffb3b2",
+                        "secondary-fixed": "#e1e0ff",
+                        "on-surface": "#1a1c1b",
+                        "primary-container": "#db3143"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "xs": "8px",
+                        "container-margin": "20px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "rating-num": ["JetBrains Mono"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "rating-num": ["16px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(70, 72, 212, 0.1);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .spinner {
+            border: 4px solid rgba(183, 17, 45, 0.1);
+            border-left-color: #b7112d;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<!-- Top Navigation Anchor -->
+<nav class="bg-surface dark:bg-inverse-surface shadow-sm docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-gutter max-w-7xl mx-auto h-20">
+<div class="flex items-center gap-4">
+<div class="text-headline-lg font-headline-lg font-extrabold text-primary dark:text-inverse-primary tracking-tighter">Zomato AI</div>
+<div class="hidden md:flex gap-6 ml-8">
+<a class="text-primary dark:text-inverse-primary font-bold border-b-2 border-primary dark:border-inverse-primary pb-1" href="#">Discover</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Saved</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">History</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">About</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<button class="hidden md:block text-primary font-body-lg font-semibold px-4 py-2 hover:bg-primary/5 rounded-lg transition-colors">Sign In</button>
+<div class="flex gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined" data-icon="notifications">notifications</span></button>
+</div>
+</div>
+</div>
+</nav>
+<main class="flex-grow w-full max-w-7xl mx-auto px-gutter py-xl">
+<div class="space-y-24">
+<!-- Section 1: Loading State -->
+<section class="relative bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/30 overflow-hidden">
+<div class="absolute inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-10 flex flex-col items-center justify-center">
+<div class="spinner mb-6"></div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Curating your experience</h3>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-md text-center">Finding restaurants and generating AI recommendations tailored to your taste...</p>
+</div>
+<h2 class="text-headline-lg font-headline-lg mb-8 opacity-40">AI Recommended for You</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg opacity-40">
+<!-- Skeleton 1 -->
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/20">
+<div class="h-48 shimmer w-full"></div>
+<div class="p-4 space-y-4">
+<div class="h-6 shimmer w-3/4 rounded"></div>
+<div class="h-4 shimmer w-1/2 rounded"></div>
+<div class="flex gap-2 pt-2">
+<div class="h-8 w-16 shimmer rounded-full"></div>
+<div class="h-8 w-20 shimmer rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Skeleton 2 -->
+<div class="rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/20">
+<div class="h-48 shimmer w-full"></div>
+<div class="p-4 space-y-4">
+<div class="h-6 shimmer w-2/3 rounded"></div>
+<div class="h-4 shimmer w-1/2 rounded"></div>
+<div class="flex gap-2 pt-2">
+<div class="h-8 w-20 shimmer rounded-full"></div>
+<div class="h-8 w-16 shimmer rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Skeleton 3 -->
+<div class="hidden lg:block rounded-xl overflow-hidden bg-surface-container-lowest border border-outline-variant/20">
+<div class="h-48 shimmer w-full"></div>
+<div class="p-4 space-y-4">
+<div class="h-6 shimmer w-4/5 rounded"></div>
+<div class="h-4 shimmer w-1/3 rounded"></div>
+<div class="flex gap-2 pt-2">
+<div class="h-8 w-16 shimmer rounded-full"></div>
+<div class="h-8 w-24 shimmer rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Empty State -->
+<section class="bg-surface-container-lowest rounded-xl p-xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/30 flex flex-col items-center justify-center min-h-[400px] text-center">
+<div class="w-24 h-24 bg-surface-container rounded-full flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-outline text-[48px]" data-icon="restaurant">restaurant</span>
+</div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-4">No restaurants matched your filters</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-8 max-w-lg">We couldn't find exactly what you're looking for. The AI suggests broadening your search slightly.</p>
+<div class="glass-panel p-6 rounded-lg mb-8 max-w-md w-full">
+<h4 class="text-label-caps font-label-caps text-secondary uppercase tracking-widest mb-4">AI Suggestions</h4>
+<ul class="space-y-3 text-body-sm font-body-sm text-on-surface text-left">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="lightbulb">lightbulb</span>
+                            Try areas like Koramangala or Indiranagar
+                        </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="lightbulb">lightbulb</span>
+                            Lower minimum rating to 4.0+
+                        </li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="lightbulb">lightbulb</span>
+                            Try a 'Medium' ($$) budget
+                        </li>
+</ul>
+</div>
+<button class="bg-primary text-on-primary font-body-lg font-semibold px-8 py-3 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+                    Adjust Filters
+                </button>
+</section>
+<!-- Section 3: Inline Validation -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/30 max-w-2xl mx-auto">
+<div class="mb-8 border-l-4 border-secondary/20 pl-4 bg-secondary/5 py-4 rounded-r-lg">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2">Tell the AI what you're craving</h2>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Our concierge needs a few details to curate your perfect meal.</p>
+</div>
+<form class="space-y-6">
+<div>
+<label class="block text-body-sm font-body-sm font-medium text-on-surface mb-2">Cuisine</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-body-lg focus:ring-2 focus:ring-secondary/50 focus:border-secondary outline-none transition-all" placeholder="e.g. Sushi, Italian" type="text" value="Italian, Wood-fired Pizza"/>
+</div>
+<div>
+<label class="block text-body-sm font-body-sm font-medium text-error mb-2">Area <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full bg-error-container/20 border-2 border-error rounded-lg px-4 py-3 text-body-lg text-on-surface focus:outline-none placeholder-error/50" placeholder="Search neighborhoods..." type="text"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-error" data-icon="error">error</span>
+</div>
+<p class="text-body-sm font-body-sm text-error mt-2 flex items-center gap-1">
+                            Please select a neighborhood to focus the search.
+                        </p>
+</div>
+<div>
+<label class="block text-body-sm font-body-sm font-medium text-on-surface mb-2">Budget</label>
+<div class="flex bg-surface-container p-1 rounded-lg">
+<button class="flex-1 py-2 text-body-sm font-medium text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors" type="button">$</button>
+<button class="flex-1 py-2 text-body-sm font-medium bg-surface-container-lowest text-on-surface shadow-sm rounded-md transition-colors" type="button">$$</button>
+<button class="flex-1 py-2 text-body-sm font-medium text-on-surface-variant hover:bg-surface-container-high rounded-md transition-colors" type="button">$$$</button>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-body-lg font-semibold px-6 py-4 rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm flex justify-center items-center gap-2" type="button">
+<span class="material-symbols-outlined" data-icon="magic_button">magic_button</span>
+                        Generate Recommendations
+                    </button>
+</form>
+</section>
+</div>
+</main>
+<!-- Footer Anchor -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline full-width bottom-0 mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-gutter py-xl max-w-7xl mx-auto">
+<div class="text-headline-md font-headline-md text-on-surface-variant mb-4 md:mb-0">
+                Zomato AI
+            </div>
+<div class="flex flex-wrap justify-center gap-6 mb-4 md:mb-0">
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-inverse-primary" href="#">Terms of Service</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-inverse-primary" href="#">Privacy Policy</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-inverse-primary" href="#">Cookie Policy</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-inverse-primary" href="#">Support</a>
+<a class="text-label-caps font-label-caps text-on-surface-variant dark:text-surface-variant hover:underline hover:text-primary dark:hover:text-inverse-primary" href="#">Partners</a>
+</div>
+<div class="text-body-sm font-body-sm text-on-surface dark:text-on-surface-variant text-center md:text-right">
+                © 2024 Zomato AI. All rights reserved. Powered by Foodie Intelligence.
+            </div>
+</div>
+</footer>
+</body></html>
