@@ -32,10 +32,12 @@ This plan deploys:
 
 - **Build Command**
   - `pip install -r requirements.txt`
-- **Start Command**
-  - `python -m src.main api --host 0.0.0.0 --port $PORT`
+- **Start Command** (from `railway.json`)
+  - `bash scripts/railway_start.sh`
 
-> `$PORT` is injected by Railway and should be used explicitly here.
+The start script runs `python -m src.main ingest --force` when `data/restaurants.parquet` is missing, then starts Uvicorn.
+
+> Copy variables from `railway.env.example` into Railway.
 
 ### 2.3 Add Railway environment variables
 
@@ -53,17 +55,25 @@ Set these in Railway service variables:
 - `API_HOST=0.0.0.0`
 - `API_PORT=8000`
 - `CORS_ORIGINS=https://<your-vercel-domain>`
+- `CORS_ORIGIN_REGEX=https://.*\.vercel\.app`
+- `AUTO_INGEST_IF_MISSING=true`
 
 For preview deployments, append preview origins:
 - `CORS_ORIGINS=https://<your-vercel-domain>,https://*.vercel.app`
 
 ### 2.4 Data ingestion on Railway
 
-After first successful deploy, run this one-time in Railway shell/job:
+Railway disks are **ephemeral** unless you add a volume. Choose one:
+
+**Option A (recommended):** set `AUTO_INGEST_IF_MISSING=true` — the API downloads and caches data on startup when parquet is missing (first deploy may take several minutes).
+
+**Option B:** run manually in Railway shell:
 
 `python -m src.main ingest --force`
 
-Then redeploy/restart the service so it reloads parquet into memory.
+Then restart the service.
+
+Check readiness: `GET /api/ready` should return `"data_loaded": true`.
 
 ### 2.5 Verify backend
 

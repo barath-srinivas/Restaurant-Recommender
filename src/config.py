@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     api_host: str = "0.0.0.0"
     api_port: int = 8000
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    # Regex for preview deploys, e.g. https://.*\.vercel\.app
+    cors_origin_regex: str = ""
+    # Run HF ingest on startup when parquet is missing (Railway first deploy)
+    auto_ingest_if_missing: bool = False
 
     @property
     def parquet_path(self) -> Path:
@@ -35,6 +39,11 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def cors_origin_regex_pattern(self) -> str | None:
+        pattern = self.cors_origin_regex.strip()
+        return pattern or None
 
 
 settings = Settings()

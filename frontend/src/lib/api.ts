@@ -9,13 +9,20 @@ const API_BASE =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...init?.headers,
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      headers: {
+        "Content-Type": "application/json",
+        ...init?.headers,
+      },
+    });
+  } catch {
+    throw new Error(
+      `Cannot reach API at ${API_BASE}. Check NEXT_PUBLIC_API_URL on Vercel and CORS_ORIGINS / CORS_ORIGIN_REGEX on Railway.`,
+    );
+  }
 
   if (!response.ok) {
     let detail = response.statusText;

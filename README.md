@@ -113,6 +113,16 @@ pytest
 
 Run `python -m src.main ingest --force`, then **restart the API** so the in-memory store reloads.
 
+## Deploy (Railway + Vercel)
+
+See [deploymentplan.md](deploymentplan.md) and copy variables from [railway.env.example](railway.env.example).
+
+After Railway deploy, verify:
+
+- `https://<railway-url>/api/ready` → `"data_loaded": true`
+- Vercel `NEXT_PUBLIC_API_URL` points to Railway
+- Railway `CORS_ORIGINS` includes your Vercel URL
+
 ## Docs
 
 - [architecture.md](docs/architecture.md)

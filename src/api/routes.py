@@ -17,6 +17,38 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@router.get("/ready")
+def ready() -> dict[str, object]:
+    """Report whether restaurant parquet is loaded (for deploy debugging)."""
+    from src.config import settings
+
+    parquet = settings.parquet_path
+    if not parquet.exists():
+        return {
+            "status": "unavailable",
+            "data_loaded": False,
+            "parquet_path": str(parquet),
+            "hint": "Set AUTO_INGEST_IF_MISSING=true or run python -m src.main ingest --force",
+        }
+    try:
+        service = get_cached_recommendation_service()
+        count = service.store.count()
+        return {
+            "status": "ok",
+            "data_loaded": True,
+            "parquet_path": str(parquet),
+            "restaurant_count": count,
+            "area_count": len(service.store.get_areas()),
+        }
+    except Exception as exc:
+        return {
+            "status": "error",
+            "data_loaded": False,
+            "parquet_path": str(parquet),
+            "detail": str(exc),
+        }
+
+
 @router.get("/metadata")
 def metadata(
     service: RecommendationService = Depends(get_cached_recommendation_service),
@@ -45,7 +77,7 @@ def recommend(
     except FileNotFoundError as exc:
         raise HTTPException(
             status_code=503,
-            detail="Restaurant data not loaded. Run `python -m src.main ingest` first.",
+            detail="Restaurant data not loaded. Run `python -m src.main ingest` on Railway.",
         ) from exc
     except Exception as exc:
         raise HTTPException(
