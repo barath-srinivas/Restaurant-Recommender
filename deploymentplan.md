@@ -97,7 +97,7 @@ Use your Railway public URL:
 
 ### 3.2 Configure environment variables in Vercel
 
-- `NEXT_PUBLIC_API_URL=https://<railway-backend-url>`
+- `NEXT_PUBLIC_API_URL=https://<railway-backend-url>` (required — used by Next.js rewrites to proxy `/api/*`; **redeploy Vercel after setting**)
 
 ### 3.3 Build settings (usually auto-detected)
 

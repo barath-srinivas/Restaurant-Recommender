@@ -5,13 +5,21 @@ import type {
   UserPreferences,
 } from "./types";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:8000";
+/**
+ * Use same-origin /api/* paths. Next.js rewrites (see next.config.ts) proxy to Railway
+ * when NEXT_PUBLIC_API_URL is set on Vercel. Local dev: set NEXT_PUBLIC_API_URL in .env.local.
+ */
+const API_BASE = "";
+
+function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const url = apiUrl(path);
   let response: Response;
   try {
-    response = await fetch(`${API_BASE}${path}`, {
+    response = await fetch(url, {
       ...init,
       headers: {
         "Content-Type": "application/json",
@@ -19,8 +27,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       },
     });
   } catch {
+    const backend = process.env.NEXT_PUBLIC_API_URL ?? "(not set — add in Vercel and redeploy)";
     throw new Error(
-      `Cannot reach API at ${API_BASE}. Check NEXT_PUBLIC_API_URL on Vercel and CORS_ORIGINS / CORS_ORIGIN_REGEX on Railway.`,
+      `Cannot reach API at ${url}. Set NEXT_PUBLIC_API_URL=${backend} on Vercel, redeploy, and ensure Railway is running.`,
     );
   }
 
@@ -36,7 +45,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       /* use statusText */
     }
-    throw new Error(detail || `Request failed (${response.status})`);
+    if (response.status === 404 && !process.env.NEXT_PUBLIC_API_URL) {
+      detail =
+        "API route not found. Set NEXT_PUBLIC_API_URL to your Railway URL in Vercel → Environment Variables, then redeploy.";
+    }
+    throw new Error(detail || `Request failed (${response.status}) at ${url}`);
   }
 
   return response.json() as Promise<T>;
