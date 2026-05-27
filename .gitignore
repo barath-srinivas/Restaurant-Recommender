@@ -1,4 +1,7 @@
 data/
+# Pre-built cache shipped for Railway (low-memory deploys)
+!deploy/
+!deploy/restaurants.parquet
 .env
 frontend/node_modules/
 frontend/.next/

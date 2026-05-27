@@ -35,7 +35,7 @@ This plan deploys:
 - **Start Command** (from `railway.json`)
   - `bash scripts/railway_start.sh`
 
-The start script runs `python -m src.main ingest --force` when `data/restaurants.parquet` is missing, then starts Uvicorn.
+The start script copies **`deploy/restaurants.parquet`** into `data/` when present (recommended for hobby Railway plans). Otherwise it runs ingest (needs ~1–2 GB RAM; small plans often OOM with `Killed`).
 
 > Copy variables from `railway.env.example` into Railway.
 
@@ -65,9 +65,11 @@ For preview deployments, append preview origins:
 
 Railway disks are **ephemeral** unless you add a volume. Choose one:
 
-**Option A (recommended):** set `AUTO_INGEST_IF_MISSING=true` — the API downloads and caches data on startup when parquet is missing (first deploy may take several minutes).
+**Option A (recommended):** ship `deploy/restaurants.parquet` in the repo (already in git). Startup copies it in seconds — no Hugging Face download on Railway.
 
-**Option B:** run manually in Railway shell:
+**Option B:** set `AUTO_INGEST_IF_MISSING=true` only on plans with **≥2 GB RAM** (ingest may still fail on hobby tier with `Killed`).
+
+**Option C:** run manually in Railway shell:
 
 `python -m src.main ingest --force`
 
